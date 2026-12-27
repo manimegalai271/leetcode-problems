@@ -5,43 +5,41 @@ class Solution {
             return false;
         }
         Map<Character,Integer> need = new HashMap<>();
-        Map<Character,Integer> have = new HashMap<>();
         for(int i = 0;i < s1.length();i++)
         {
-            char ch = s1.charAt(i);
-            if(!need.containsKey(ch)) need.put(ch,0);
-
-            need.put(ch,need.get(ch) + 1);
-        }
-        int start = 0;
-        int end = 0;
-        while(end < s2.length())
-        {   
-            char ch = s2.charAt(end);
-            if(!need.containsKey(ch))
+            if(!need.containsKey(s1.charAt(i)))
             {
-               end++;
-               start = end;
-               have.clear(); 
-               continue;
+                need.put(s1.charAt(i),0);
             }
-            if(!have.containsKey(ch)) have.put(ch,0);
-            
-            have.put(ch,have.get(ch) + 1);
-            while(have.get(ch) > need.get(ch))
-            {   
-                char startchar = s2.charAt(start);
-                
-                have.put(startchar,have.get(startchar) - 1);
-                start++;
+            need.put(s1.charAt(i),need.get(s1.charAt(i)) + 1);
+        }
+        Map<Character,Integer> have = new HashMap<>();
+        int left = 0;
+        int right = 0;
+        while(right < s2.length())
+        {
+            if(!need.containsKey(s2.charAt(right)))
+            {
+                right++;
+                left = right;
+                have.clear();
+                continue;
             }
-            int windowsize = end - start + 1;
-            if(windowsize == s1.length())
+            if(!have.containsKey(s2.charAt(right)))
+            {
+                have.put(s2.charAt(right),0);
+            }
+            have.put(s2.charAt(right),have.get(s2.charAt(right)) + 1);
+            while(have.get(s2.charAt(right)) > need.get(s2.charAt(right)))
+            {
+                have.put(s2.charAt(left),have.get(s2.charAt(left)) - 1);
+                left++;
+            }
+            if(right - left + 1 == s1.length())
             {
                 return true;
             }
-            end++;
-            
+            right++;
         }
         return false;
     }
