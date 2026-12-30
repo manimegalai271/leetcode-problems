@@ -1,24 +1,24 @@
 class Solution {
     public int[][] insert(int[][] intervals, int[] newInterval) {
-        List<int[]> ans = new ArrayList<>();
-        int index = 0;
-        while(index < intervals.length &&  intervals[index][1] < newInterval[0])
+        List<int[]> list = new ArrayList<>();
+        int i = 0;
+        while(i < intervals.length && intervals[i][1] < newInterval[0])
         {
-            ans.add(intervals[index++]);
+            list.add(new int[]{intervals[i][0],intervals[i][1]});
+            i++;
         }
-        while(index < intervals.length &&  intervals[index][0] <= newInterval[1])
+        while(i < intervals.length && intervals[i][0] <= newInterval[1])
         {
-            newInterval[0] = Math.min(intervals[index][0],newInterval[0]);
-            newInterval[1] = Math.max(intervals[index][1],newInterval[1]);
-            index++;
+            newInterval[0] = Math.min(intervals[i][0],newInterval[0]);
+            newInterval[1] = Math.max(intervals[i][1],newInterval[1]);
+            i++;
         }
-        ans.add(newInterval);
-        while(index < intervals.length &&  intervals[index][1] > newInterval[0])
+        list.add(newInterval);
+        while(i < intervals.length)
         {
-            ans.add(intervals[index++]);
+            list.add(new int[]{intervals[i][0],intervals[i][1]});
+            i++;
         }
-        return ans.toArray(new int[ans.size()][1]);
+        return list.toArray(new int[list.size()][]);
     }
 }
-//Tc = O(n)
-//sc = o(n)
